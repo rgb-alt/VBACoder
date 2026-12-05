@@ -1,73 +1,39 @@
 # VBA Database Expert
 
-# VBA Database Expert (VBACoder)
+A Streamlit application for analyzing and documenting VBA, SQL, ODBC, and Excel-to-database solutions, and for generating starter VBA and data-access code.
 
-Source: https://github.com/rgb-alt/VBACoder
+## Features
 
-## Overview
+- **VBA Analyzer:** Scores VBA code for security and performance risks.
+- **SQL Analyzer:** Reviews queries for common performance and safety issues and explains their structure.
+- **ODBC Troubleshooter:** Checks connection strings and diagnoses common connection errors.
+- **Database Communication:** Reviews VBA database code for transactions, parameters, and resource cleanup.
+- **Excel VBA Generator:** Profiles an uploaded workbook and generates a `.bas` automation module from a plain-language description.
+- **Documentation Studio:** Extracts connection rules and schema from documentation, generates matching code, validates code against it, and produces an implementation report.
+- **Reports:** Exports analysis history as CSV, and each analysis can be downloaded as a PDF.
 
-VBA Database Expert is a Streamlit application for VBA, SQL, ODBC, workbook, and database automation analysis. The main app lives in a single file, `vbacoder.py`, and dependencies are listed in `requirements.txt`.
-
-## Repository contents
-
-| File | Purpose |
-| --- | --- |
-| `vbacoder.py` | The Streamlit application (main entry point) |
-| `requirements.txt` | Python dependencies installed with pip |
-| `README.md` | Project readme |
-| `.devcontainer/` | Dev container configuration for VS Code / Codespaces |
+All analysis runs locally. The app does not call external services.
 
 ## Requirements
 
-- Python 3 (on Windows, the `py` launcher is used in the commands below)
-- pip
-- Internet access for installing dependencies
+- Python 3.x
+- Packages listed in `requirements.txt`
+- Optional: `pypdf` (PDF upload) and `python-docx` (DOCX upload)
 
-## Run locally
+## Run Locally
 
-1. Open a terminal in the project folder.
-2. Install the dependencies:
+```bash
+py -m pip install -r requirements.txt
+py -m streamlit run vbacoder.py
+```
 
-   ```
-   py -m pip install -r requirements.txt
-   ```
+Open [http://localhost:8501](http://localhost:8501) in your browser.
 
-3. Start the app:
+## Repository
 
-   ```
-   py -m streamlit run vbacoder.py
-   ```
-
-4. Open the app in your browser at [http://localhost:8501](http://localhost:8501).
-
-To stop the server, press `Ctrl+C` in the terminal.
-
-## Deploy to GitHub and Streamlit Community Cloud
-
-**Files to upload to the repository:**
-
-- `vbacoder.py`
-- `requirements.txt`
-- `README.md`
-- `.gitignore`
-
-**Do not upload:**
-
-- `.venv` or other virtual environments
-- `__pycache__`
-- Secrets or credentials
-- Uploaded Excel workbooks
-
-**Steps:**
-
-1. Create a GitHub repository and push the files above.
-2. Go to [https://share.streamlit.io](https://share.streamlit.io) and sign in.
-3. Select the repository and branch.
-4. Set the main file path to `vbacoder.py`.
-5. Click Deploy.
-
-## Notes
-
-- The README does not describe the app's features, screens, or required secrets. Check `vbacoder.py` for details.
-- The README lists a `.gitignore` file to upload, but it does not appear in the repository file list at the time of writing. Add one before deploying so virtual environments, caches, and secrets stay out of the repo.
-- The repository has no description, license, or releases listed.
+| File | Description |
+| --- | --- |
+| `vbacoder.py` | Application source |
+| `requirements.txt` | Python dependencies |
+| `README.md` | Project documentation |
+| `.devcontainer/` | Development container configuration |
